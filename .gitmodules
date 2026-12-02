@@ -2,3 +2,7 @@
 	path = 2026
 	url = https://github.com/mlinpl/conference2026.mlinpl.org
 	branch = main
+[submodule "2027"]
+	path = 2027
+	url = https://github.com/mlinpl/conference2027.mlinpl.org
+	branch = main
