@@ -24,6 +24,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          # Optional PAT (secrets.SUBMODULE_TOKEN) with read access to private submodule repos
+          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
           # Submodules are fetched by the build script at their latest commit (--remote)
           submodules: false
           fetch-depth: 1
