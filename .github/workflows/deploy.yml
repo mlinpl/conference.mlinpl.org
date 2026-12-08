@@ -24,11 +24,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          # Optional PAT (secrets.SUBMODULE_TOKEN) with read access to private submodule repos
-          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
           # Submodules are fetched by the build script at their latest commit (--remote)
           submodules: false
           fetch-depth: 1
+
+      - name: Configure submodule authentication
+        env:
+          SUBMODULE_TOKEN: ${{ secrets.SUBMODULE_TOKEN }}
+        run: |
+          if [[ -n "${SUBMODULE_TOKEN}" ]]; then
+            git config --global url."https://x-access-token:${SUBMODULE_TOKEN}@github.com/".insteadOf "https://github.com/"
+          fi
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
